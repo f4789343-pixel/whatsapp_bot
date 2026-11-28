@@ -38,7 +38,7 @@ async def webhook(requests:Request):
   result = response.json()
   reply = result["choices"][0]["message"]["content"]
   sending_to_whatsapp(reply)
-  return {"response": reply}
+  return {"status": "ok"}
 
   
   
