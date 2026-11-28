@@ -1,0 +1,16 @@
+[project]
+name = "whatsapp-bot"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.162.5",
+    "uvicorn==0.54.0",
+    "SQLAlchemy==2.1.8",
+    "psycopg[binary]",
+    "python-dotenv==1.2.4",
+    "pydantic==2.14.3",
+    "openai==3.49.0"
+]
+
+[tool.vercel]
+entrypoint = "src.bot:app"
