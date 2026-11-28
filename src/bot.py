@@ -12,8 +12,6 @@ PHONE_NUMBER_ID = os.getenv("test_number")
 token = os.getenv("token")
 customer_number = os.getenv("recipient_number")
 
-client = OpenRouter(api_key=os.getenv("OPENROUTER_API_KEY"))
-
 
 @app.post("/webhook")
 async def webhook(requests:Request):
