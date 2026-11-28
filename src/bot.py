@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Query
 from openrouter import OpenRouter
 import requests
 from dotenv import load_dotenv
@@ -12,6 +12,18 @@ PHONE_NUMBER_ID = os.getenv("test_number")
 token = os.getenv("token")
 customer_number = os.getenv("recipient_number")
 
+VERIFY_TOKEN = token = os.getenv("token")
+
+@app.get("/webhook")
+async def verify(
+    hub_mode: str = Query(None, alias="hub.mode"),
+    hub_verify_token: str = Query(None, alias="hub.verify_token"),
+    hub_challenge: str = Query(None, alias="hub.challenge"),
+):
+    if hub_verify_token == VERIFY_TOKEN:
+        return int(hub_challenge)
+
+    return {"error": "Invalid token"}
 
 @app.post("/webhook")
 async def webhook(requests:Request):
